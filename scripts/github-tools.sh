@@ -70,6 +70,13 @@ else
     skip_ok "windapsearch"
 fi
 
+# targetedKerberoast
+if [ ! -d "$TOOLS_DIR/ad/targetedKerberoast" ]; then
+    run_install "targetedKerberoast" git clone --quiet https://github.com/ShutdownRepo/targetedKerberoast.git "$TOOLS_DIR/ad/targetedKerberoast"
+else
+    skip_ok "targetedKerberoast"
+fi
+
 # PKINITtools
 if [ ! -d "$TOOLS_DIR/ad/PKINITtools" ]; then
     run_install "PKINITtools" git clone --quiet https://github.com/dirkjanm/PKINITtools.git "$TOOLS_DIR/ad/PKINITtools"
@@ -121,6 +128,20 @@ fi
 # Exploitation Tools — ~/htb/tools/exploit/
 # ============================================================
 
+# ntlm_theft
+if [ ! -d "$TOOLS_DIR/exploit/ntlm_theft" ]; then
+    run_install "ntlm_theft" git clone --quiet https://github.com/Greenwolf/ntlm_theft.git "$TOOLS_DIR/exploit/ntlm_theft"
+else
+    skip_ok "ntlm_theft"
+fi
+
+# ConPtyShell
+if [ ! -d "$TOOLS_DIR/exploit/ConPtyShell" ]; then
+    run_install "ConPtyShell" git clone --quiet https://github.com/antonioCoco/ConPtyShell.git "$TOOLS_DIR/exploit/ConPtyShell"
+else
+    skip_ok "ConPtyShell"
+fi
+
 # noPac
 if [ ! -d "$TOOLS_DIR/exploit/noPac" ]; then
     run_install "noPac" git clone --quiet https://github.com/Ridter/noPac.git "$TOOLS_DIR/exploit/noPac"
@@ -138,6 +159,27 @@ fi
 # ============================================================
 # Post-Exploitation — ~/htb/tools/postex/
 # ============================================================
+
+# GodPotato
+if [ ! -f "$TOOLS_DIR/postex/GodPotato-NET4.exe" ]; then
+    download_release "GodPotato" "$TOOLS_DIR/postex/GodPotato-NET4.exe" "BeichenDream/GodPotato" "GodPotato-NET4.exe"
+else
+    skip_ok "GodPotato"
+fi
+
+# PrintSpoofer
+if [ ! -f "$TOOLS_DIR/postex/PrintSpoofer64.exe" ]; then
+    download_release "PrintSpoofer" "$TOOLS_DIR/postex/PrintSpoofer64.exe" "itm4n/PrintSpoofer" "PrintSpoofer64.exe"
+else
+    skip_ok "PrintSpoofer"
+fi
+
+# FullPowers
+if [ ! -f "$TOOLS_DIR/postex/FullPowers.exe" ]; then
+    download_release "FullPowers" "$TOOLS_DIR/postex/FullPowers.exe" "itm4n/FullPowers" "FullPowers.exe"
+else
+    skip_ok "FullPowers"
+fi
 
 # pspy64 (direct URL — API grep fails because asset name has no extension)
 if [ ! -f "$TOOLS_DIR/postex/pspy64" ]; then

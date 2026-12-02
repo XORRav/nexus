@@ -12,6 +12,15 @@ PIPX_PACKAGES=(
     pypykatz
     wesng
     droopescan
+    donpapi
+    autorecon
+    viewgen
+    aiosmtpd
+    bloodhound
+    dploot
+    msoffcrypto-tool
+    xlsx2csv
+    dpat
 )
 
 # Ensure pipx is available
